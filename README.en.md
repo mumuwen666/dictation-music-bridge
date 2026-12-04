@@ -31,7 +31,7 @@ The deployment target is macOS 14.4 or later. The trigger is built-in macOS Dict
 | --- | --- | --- |
 | NetEase Cloud Music | Accessibility | Verified on macOS 26.6.2 with player version 3.0.19 |
 | QQ Music | Accessibility | Pause and resume verified on macOS 26.6.2 with player version 11.3.1 |
-| Apple Music | Automation | Implemented, live verification pending |
+| Apple Music | Automation | Pause and resume verified on macOS 26.6.2 with Music version 1.6.6 |
 | Spotify | Automation | Implemented, not installed or tested locally |
 
 The integration depends on undocumented macOS Dictation notifications and the players' menu labels or scripting interfaces. System, player, or interface language changes may require updates.
