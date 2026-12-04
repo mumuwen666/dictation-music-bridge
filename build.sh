@@ -38,9 +38,10 @@ mkdir -p -- "$output_dir"
 build_dir="$(mktemp -d "$output_dir/.dictation-music-bridge.XXXXXXXX")"
 trap 'rm -rf -- "$build_dir"' EXIT
 bundle="$build_dir/$(basename -- "$output")"
-mkdir -p "$bundle/Contents/MacOS"
+mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 plist="$bundle/Contents/Info.plist"
 cp "$project_dir/Resources/Info.plist" "$plist"
+cp "$project_dir/LICENSE" "$bundle/Contents/Resources/LICENSE"
 plutil -lint "$plist"
 deployment_target="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$plist")"
 executable_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")"
@@ -69,10 +70,12 @@ else
 fi
 xcrun lipo "$executable" -verify_arch "${architectures[@]}"
 
+entitlements="$project_dir/Resources/Entitlements.plist"
 if [[ -n "${SIGN_IDENTITY:-}" && "$SIGN_IDENTITY" != '-' ]]; then
-    codesign --force --sign "$SIGN_IDENTITY" --options runtime --timestamp "$bundle"
+    codesign --force --sign "$SIGN_IDENTITY" --options runtime --timestamp \
+        --entitlements "$entitlements" "$bundle"
 else
-    codesign --force --sign - "$bundle"
+    codesign --force --sign - --entitlements "$entitlements" "$bundle"
 fi
 codesign --verify --strict "$bundle"
 
